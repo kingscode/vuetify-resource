@@ -17,6 +17,7 @@ export default {
     'snackbar-delete-error': 'Something went wrong, please try again later',
     'search': 'Search',
     'loading': 'Loading..',
+    'item-not-found': 'The item could not be found.',
     'delete-confirmation-title': 'Are you sure?',
     'delete-confirmation-content': 'Are you sure you want to delete these item(s)?',
 };
