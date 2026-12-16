@@ -1,42 +1,54 @@
 {
-    "name": "@kingscode/vuetify-resource",
-    "version": "2.3.3",
-    "description": "An easy way to create a resource list with the vuetify data table with default create  update and delete dialogs/actions and potential your own actions",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/kingscode/vuetify-resource.git"
-    },
-    "keywords": [
-        "vue",
-        "vuetify",
-        "crud",
-        "resource"
-    ],
-    "author": "Ricardo van Laarhoven",
-    "license": "MIT",
-    "bugs": {
-        "url": "https://github.com/kingscode/vuetify-resource/issues"
-    },
-    "main": "dist/vuetify-resource.common.js",
-    "homepage": "https://github.com/kingscode/vuetify-resource#readme",
-    "scripts": {
-        "serve": "vue-cli-service serve",
-        "build": "vue-cli-service build --target lib --name vuetify-resource ./src/VuetifyResource.vue",
-        "test:e2e": "vue-cli-service test:e2e",
-        "test:unit": "vue-cli-service test:unit"
-    },
-    "peerDependencies": {
-        "vue": "^2.7.16",
-        "vue-loader": "^17.4.2",
-        "vuetify": "^2.2.27"
-    },
-    "devDependencies": {
-        "@vue/cli-service": "^4.4.6",
-        "vue": "^2.7.16"
-    },
-    "files": [
-        "dist/*",
-        "*.json",
-        "*.js"
-    ]
+  "name": "@kingscode/vuetify-resource",
+  "version": "3.0.0",
+  "description": "An easy way to create a resource list with the vuetify data table with default create  update and delete dialogs/actions and potential your own actions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kingscode/vuetify-resource.git"
+  },
+  "keywords": [
+    "vue",
+    "vuetify",
+    "crud",
+    "resource"
+  ],
+  "author": "Ricardo van Laarhoven",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kingscode/vuetify-resource/issues"
+  },
+  "homepage": "https://github.com/kingscode/vuetify-resource#readme",
+  "type": "module",
+  "main": "./dist/vuetify-resource.js",
+  "module": "./dist/vuetify-resource.js",
+  "exports": {
+    ".": "./dist/vuetify-resource.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite --config vite.playground.config.js",
+    "build": "vite build",
+    "test": "vitest run",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vuetify": "^3.8.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@mdi/font": "7.4.47",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/test-utils": "2.6.0",
+    "jsdom": "29.1.1",
+    "vite": "8.4.4",
+    "vite-plugin-css-injected-by-js": "5.0.3",
+    "vitest": "5.1.2",
+    "vue": "3.5.47",
+    "vuetify": "4.4.0"
+  }
 }

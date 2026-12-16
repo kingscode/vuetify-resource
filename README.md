@@ -1,17 +1,43 @@
-# Vuetify resource for vuetify 2 and vue 2 only
+# Vuetify resource
 
 An easy way to create a resource or crud list with the vuetify data table.
 With default a create, update and delete dialogs/actions and potential your own actions.
 it can be used in CMS driven by vue/vuetify
 
-
+| version | vue | vuetify |
+|---------|-----|---------|
+| 3.x     | 3.5+ | 3.8+ / 4.x |
+| 2.x     | 2.7 | 2.x |
 
 ## Project Install
 
 ``` bash
-# npm
-npm install @kingscode/vuetify-resource --save
+npm install @kingscode/vuetify-resource
 ```
+
+``` js
+import VuetifyResource from '@kingscode/vuetify-resource';
+```
+
+The component imports the Vuetify components it uses itself, so it also works when Vuetify is installed with
+tree shaking. The styles are included in the JavaScript bundle.
+
+## Upgrading from 2.x
+
+The props, slots, callbacks and the `VuetifyResource.use()` options are the same. The `getDataCallback` still
+receives `{ page, itemsPerPage, sortBy: string[], sortDesc: boolean[] }`. What changed:
+
+- `v-model` uses `modelValue` / `update:modelValue` (Vue 3). The `input` event is gone, `selected` still exists.
+- `tableContent` keeps using `text` and `value`; they are converted to the Vuetify 3+ `title` and `key`.
+  `align: 'left'` / `'right'` are converted to `start` / `end`.
+- Other slots and attributes are passed to `v-data-table-server`, so they follow the Vuetify 3+ API, for example
+  `#expanded-row="{ item, columns }"` instead of `#expanded-item`, and `v-model:expanded` contains the resource
+  keys (`id` by default).
+- Icons use the Vuetify 3+ aliases: `$close`, `$menu`, `$edit`, `$delete`, `$checkboxOn` and `$plus` for create.
+  The search field uses `$search`, which is not a default alias: add it to your icon aliases or set
+  `style.search.icon`.
+- `texts` has a new key `item-not-found` (shown when the resource of the url hash can't be found).
+- When vue-router is installed, the resource key in the url hash is set with the router.
 
 ## Global styling
 A global option for styling the crudaction and speeddial buttons. 
@@ -42,7 +68,8 @@ These are the options you can use as **individually**:
 - `color`;
 - `icon`.
 
-Example for changing only the styling of the create-button:
+Example for changing only the styling of the create-button (`edit`, `delete`, `create` and `search` accept an
+`icon`):
 ```
 VuetifyResource.use({
   style: {
@@ -65,19 +92,14 @@ VuetifyResource.use({
 
 example for crudActionsAfter slot:
 ```
-<template slot="crudActionsAfter" slot-scope="slotProps">
-    <v-tooltip left>
-        <v-btn
-            flat
-            icon
-            color="blue"
-            slot="activator"
-            @click="viewDocuments(slotProps.resource.id)"
-        >
-            <v-icon>fa-archive</v-icon>
-        </v-btn>
-        <span>view documents</span>
-    </v-tooltip>
+<template #crudActionsAfter="{ resource }">
+  <v-btn
+    v-tooltip:left="'view documents'"
+    color="blue"
+    icon="fa-archive"
+    variant="text"
+    @click.stop="viewDocuments(resource.id)"
+  />
 </template>
 ```
 ## Props
@@ -285,24 +307,22 @@ selected
         :updateCallback="updateNews"
         :deleteCallback="deleteNews"
     >
-        <div slot="createContent">
+        <template #createContent>
             place here your form
-        </div>
-        <div slot="updateContent">
+        </template>
+        <template #updateContent>
             place here your form
-        </div>
+        </template>
     </vuetify-resource>
 </template>
 
 <script>
 
-import VuetfiyResource from '@kingscode/vuetify-resource';
-import Text from '@kingscode/vuetify-resource/columnTypes/Text';
-import Checkbox from '@kingscode/vuetify-resource/columnTypes/Checkbox';
+import VuetifyResource from '@kingscode/vuetify-resource';
 
 export default {
     components: {
-        VuetfiyResource,
+        VuetifyResource,
     },
     name: 'News',
     data() {
@@ -323,33 +343,21 @@ export default {
         /**
          * Get the data for the table from the API
          */
-        getDataFromApi(pagination) {
-            const {sortBy, descending, page, rowsPerPage} = pagination;
-            return new Promise((resolve, reject) => {
-                let items = [
-                    {
-                        title: 'hello'
-                    },
-                    {
-                        title: 'hello2'
-                    }
-                ];
-                resolve({
-                    items,
-                    items.length, //this is the servers total
-                });
-
+        getDataFromApi(pagination, search) {
+            const { page, itemsPerPage, sortBy, sortDesc } = pagination;
+            // sortBy and sortDesc are arrays, for example ['title'] and [false]
+            const items = [{ id: 1, title: 'hello' }, { id: 2, title: 'hello2' }];
+            return Promise.resolve({
+                items,
+                total: items.length, // this is the servers total
             });
         },
         /**
          * Get the data from one single resource, this is used for filling the forms
          */
         getItemFromApi(id) {
-            return new Promise((resolve, reject) => {
-                let item = [title: 'hallo'];
-                resolve({
-                    item
-                });
+            return Promise.resolve({
+                item: { id, title: 'hello' },
             });
         },
         /**
@@ -387,3 +395,11 @@ export default {
 ## Extra information
 - For debugging purposes when there is an error inside a callback, this will be outputted in a console.error if process.env.NODE_ENV === 'development'
 
+## Development
+
+``` bash
+npm install
+npm run dev    # playground on http://localhost:5199
+npm test
+npm run build
+```
