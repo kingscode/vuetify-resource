@@ -1030,6 +1030,22 @@ export default {
   width: 40px;
 }
 
+/* The Vuetify 2 look of the table, so existing apps look the same after upgrading */
+.vuetify-resource .v-table > .v-table__wrapper > table > thead > tr > th {
+  color: rgba(var(--v-theme-on-surface), 0.6);
+  font-size: 0.75rem;
+  font-weight: 700;
+  height: 48px;
+}
+
+.vuetify-resource .v-table > .v-table__wrapper > table > tbody > tr > td {
+  height: 48px;
+}
+
+.vuetify-resource .type-checkbox .v-icon {
+  color: rgba(var(--v-theme-on-surface), 0.54);
+}
+
 .vuetify-resource.row-click tbody tr {
   cursor: pointer;
 }
